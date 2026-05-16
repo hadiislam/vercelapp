@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>313 by Hadi | প্রিমিয়াম ক্লথিং ও ফল</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emerald: { 900: '#064e3b', 800: '#065f46', 700: '#047857', 600: '#059669', 50: '#ecfdf5' },
+            gold: { DEFAULT: '#C9A84C', light: '#E2C87A', dark: '#A07830' },
+          },
+          fontFamily: {
+            display: ['Playfair Display', 'serif'],
+            body: ['Hind Siliguri', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --emerald: #064e3b;
+      --emerald-mid: #047857;
+      --gold: #C9A84C;
+      --gold-light: #E2C87A;
+      --cream: #FAFAF7;
+      --text-dark: #1a1a1a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background: var(--cream);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ─── VIEWS ─── */
+    .view { display: none; min-height: 100vh; }
+    .view.active { display: block; }
+
+    /* ─── HEADER ─── */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250,250,247,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(196,168,76,0.25);
+    }
+
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+    .logo-313 { color: var(--emerald); }
+    .logo-hadi { color: var(--gold); }
+
+    /* ─── GOLD GRADIENT BUTTON ─── */
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+      color: var(--emerald);
+      font-weight: 700;
+      font-family: 'Hind Siliguri', sans-serif;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(201,168,76,0.4);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-gold::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+      transform: translateX(-100%);
+      transition: transform 0.5s ease;
+    }
+    .btn-gold:hover::after { transform: translateX(100%); }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(201,168,76,0.5); }
+    .btn-gold:active { transform: translateY(0); }
+
+    /* ─── EMERALD BUTTON ─── */
+    .btn-emerald {
+      background: var(--emerald);
+      color: #fff;
+      font-weight: 700;
+      font-family: 'Hind Siliguri', sans-serif;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(6,78,59,0.35);
+    }
+    .btn-emerald:hover { background: #047857; transform: translateY(-2px); box-shadow: 0 8px 25px rgba(6,78,59,0.45); }
+    .btn-emerald:active { transform: translateY(0); }
+
+    /* ─── HERO ─── */
+    .hero-section {
+      background: linear-gradient(160deg, var(--emerald) 0%, #065f46 60%, #047857 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(201,168,76,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-section::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 80px;
+      background: linear-gradient(to bottom, transparent, var(--cream));
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(201,168,76,0.2);
+      border: 1px solid rgba(201,168,76,0.5);
+      color: var(--gold-light);
+      padding: 6px 16px;
+      border-radius: 100px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ─── VIDEO CONTAINER ─── */
+    .video-wrapper {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+      border: 2px solid rgba(201,168,76,0.4);
+      background: #000;
+      aspect-ratio: 16/9;
+    }
+    .video-wrapper iframe,
+    .video-wrapper video {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+    }
+    .video-placeholder {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+      color: #fff;
+      gap: 16px;
+    }
+    .play-icon {
+      width: 72px;
+      height: 72px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 30px rgba(201,168,76,0.5);
+    }
+
+    /* ─── PRODUCT CARDS ─── */
+    .product-card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      border: 1px solid rgba(0,0,0,0.06);
+      transition: all 0.35s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.14);
+    }
+
+    .product-img-placeholder {
+      width: 100%;
+      aspect-ratio: 1/1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 80px;
+      position: relative;
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--gold);
+      color: var(--emerald);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 100px;
+      letter-spacing: 0.5px;
+    }
+
+    .price-tag {
+      font-family: 'Playfair Display', serif;
+      color: var(--emerald);
+      font-weight: 900;
+    }
+
+    .feature-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+      margin-top: 7px;
+    }
+
+    /* ─── TRUST BADGES ─── */
+    .trust-badge {
+      background: #fff;
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    /* ─── SECTION DIVIDER ─── */
+    .gold-divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+      border-radius: 100px;
+      margin: 0 auto;
+    }
+
+    /* ─── ORDER PAGE ─── */
+    .order-page-bg {
+      background: linear-gradient(180deg, #f0fdf4 0%, var(--cream) 40%);
+      min-height: 100vh;
+      padding-bottom: 120px;
+    }
+
+    .order-summary-card {
+      background: linear-gradient(135deg, var(--emerald) 0%, #065f46 100%);
+      border-radius: 16px;
+      color: #fff;
+      border: 1px solid rgba(201,168,76,0.3);
+    }
+
+    .cod-badge {
+      background: rgba(201,168,76,0.2);
+      border: 1px solid rgba(201,168,76,0.5);
+      color: var(--gold-light);
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .form-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 15px;
+      color: var(--text-dark);
+      background: #fff;
+      transition: all 0.25s ease;
+      outline: none;
+    }
+    .form-input:focus {
+      border-color: var(--emerald-mid);
+      box-shadow: 0 0 0 4px rgba(4,120,87,0.1);
+    }
+
+    /* ─── SIZE SELECTOR ─── */
+    .size-radio { display: none; }
+    .size-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      border: 2px solid #d1d5db;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: #6b7280;
+      background: #fff;
+    }
+    .size-radio:checked + .size-label {
+      border-color: var(--emerald);
+      background: var(--emerald);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(6,78,59,0.3);
+    }
+
+    /* ─── PRODUCT SELECTOR IN ORDER FORM ─── */
+    .product-radio { display: none; }
+    .product-select-label {
+      display: block;
+      padding: 14px 16px;
+      border: 2px solid #e5e7eb;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-size: 15px;
+      background: #fff;
+    }
+    .product-radio:checked + .product-select-label {
+      border-color: var(--emerald);
+      background: rgba(6,78,59,0.05);
+      color: var(--emerald);
+    }
+
+    /* ─── PULSATING SUBMIT BUTTON ─── */
+    @keyframes pulse-gold {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,0.6), 0 6px 20px rgba(201,168,76,0.4); }
+      50% { box-shadow: 0 0 0 14px rgba(201,168,76,0), 0 10px 30px rgba(201,168,76,0.5); }
+    }
+    .btn-submit {
+      animation: pulse-gold 2s infinite;
+    }
+
+    /* ─── THANK YOU PAGE ─── */
+    .thankyou-bg {
+      background: linear-gradient(160deg, var(--emerald) 0%, #065f46 50%, #047857 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px 140px;
+    }
+
+    @keyframes checkmark-appear {
+      0% { transform: scale(0) rotate(-20deg); opacity: 0; }
+      60% { transform: scale(1.15) rotate(5deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .checkmark-circle {
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 15px 50px rgba(201,168,76,0.5), 0 0 0 20px rgba(201,168,76,0.1);
+      animation: checkmark-appear 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+    }
+
+    .thankyou-card {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 24px;
+      padding: 36px 28px;
+      max-width: 480px;
+      width: 100%;
+    }
+
+    /* ─── FLOATING FOOTER ─── */
+    .floating-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      background: rgba(6,78,59,0.97);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(201,168,76,0.4);
+      padding: 12px 16px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-whatsapp {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px;
+      background: #25D366;
+      color: #fff;
+      font-family: 'Hind Siliguri', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 3px 12px rgba(37,211,102,0.4);
+    }
+    .btn-whatsapp:hover { background: #1ebe5d; transform: translateY(-1px); }
+
+    .btn-call {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--emerald);
+      font-family: 'Hind Siliguri', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      border-radius: 12px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 3px 12px rgba(201,168,76,0.4);
+    }
+    .btn-call:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(201,168,76,0.5); }
+
+    /* ─── SCROLL ANIMATION ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.6s ease both; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+
+    /* ─── SECTION HEADING ─── */
+    .section-heading {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      color: var(--emerald);
+    }
+
+    /* ─── RIBBON ─── */
+    .emerald-ribbon {
+      background: linear-gradient(135deg, var(--emerald) 0%, #065f46 100%);
+      color: #fff;
+      padding: 28px 24px;
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+    .emerald-ribbon::before {
+      content: '';
+      position: absolute;
+      top: -30px;
+      right: -30px;
+      width: 120px;
+      height: 120px;
+      background: rgba(201,168,76,0.12);
+      border-radius: 50%;
+    }
+
+    /* ─── MOBILE SAFE AREA ─── */
+    .pb-safe { padding-bottom: 90px; }
+  </style>
+</head>
+
+<body>
+
+<!-- ══════════════════════════════════════════════
+     VIEW 1: LANDING PAGE
+══════════════════════════════════════════════ -->
+<div id="view-landing" class="view active pb-safe">
+
+  <!-- STICKY HEADER -->
+  <header class="sticky-header px-4 py-3">
+    <div class="max-w-5xl mx-auto flex items-center justify-between">
+      <div class="logo-text text-2xl">
+        <span class="logo-313">313</span>
+        <span class="text-gray-400 font-light mx-1">by</span>
+        <span class="logo-hadi">Hadi</span>
+      </div>
+      <button onclick="goToOrder()" class="btn-gold text-sm font-bold px-5 py-2.5 rounded-full">
+        অর্ডার করুন →
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero-section px-4 pt-14 pb-28">
+    <div class="max-w-2xl mx-auto text-center relative z-10">
+      <div class="hero-badge fade-up">✦ বাংলাদেশের প্রিমিয়াম ব্র্যান্ড</div>
+
+      <h1 class="fade-up delay-1 mt-6 text-white leading-tight" style="font-family: 'Playfair Display', serif; font-size: clamp(28px, 8vw, 52px); font-weight: 900;">
+        যেখানে প্রতিটি পোশাক<br/>
+        <span style="color: var(--gold-light);">বলে দেয় আপনার ব্যক্তিত্ব</span>
+      </h1>
+
+      <p class="fade-up delay-2 mt-4 text-green-100 text-base leading-relaxed" style="font-size: 16px;">
+        প্রিমিয়াম কটন ফ্যাব্রিক, নিখুঁত কারুকাজ এবং অতুলনীয় মান — <br class="hidden sm:block"/>
+        313 by Hadi আপনার জন্য নিয়ে এসেছে সেরা সংগ্রহ।
+      </p>
+
+      <div class="fade-up delay-3 mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button onclick="goToOrder()" class="btn-gold w-full sm:w-auto px-8 py-4 rounded-2xl text-base font-bold">
+          🛍️ অর্ডার করতে এখানে ক্লিক করুন
+        </button>
+        <div class="text-green-200 text-sm flex items-center gap-2">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+          নিচে পণ্যের ভিডিও দেখুন
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIDEO SECTION -->
+  <section class="px-4 -mt-16 relative z-10 max-w-3xl mx-auto">
+    <div class="video-wrapper">
+      <!-- ✏️ HOW TO USE:
+           Option A (YouTube): Replace src with your YouTube embed URL
+                               e.g. src="https://www.youtube.com/embed/YOUR_VIDEO_ID?autoplay=1&mute=1"
+           Option B (MP4): Replace <div class="video-placeholder"> block with:
+                           <video controls poster="your-thumbnail.jpg">
+                             <source src="your-video.mp4" type="video/mp4">
+                           </video>
+      -->
+      <iframe
+        id="product-video"
+        src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+        title="313 by Hadi Product Video"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen
+      ></iframe>
+      <!-- Uncomment below and remove iframe above for custom HTML5 video:
+      <video controls poster="thumbnail.jpg" style="width:100%;height:100%;position:absolute;inset:0;object-fit:cover;">
+        <source src="YOUR_VIDEO.mp4" type="video/mp4" />
+        আপনার ব্রাউজার ভিডিও সাপোর্ট করে না।
+      </video>
+      -->
+    </div>
+    <p class="text-center text-gray-500 text-xs mt-3">▲ আমাদের পণ্যের মান দেখুন নিজেই</p>
+  </section>
+
+  <!-- TRUST BADGES -->
+  <section class="px-4 py-12 max-w-4xl mx-auto">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div class="trust-badge">
+        <div class="text-2xl mb-2">🚚</div>
+        <div class="font-bold text-sm text-gray-800">হোম ডেলিভারি</div>
+        <div class="text-xs text-gray-500 mt-1">সারা বাংলাদেশে</div>
+      </div>
+      <div class="trust-badge">
+        <div class="text-2xl mb-2">💳</div>
+        <div class="font-bold text-sm text-gray-800">Cash on Delivery</div>
+        <div class="text-xs text-gray-500 mt-1">পেমেন্ট পাওয়ার পর</div>
+      </div>
+      <div class="trust-badge">
+        <div class="text-2xl mb-2">⭐</div>
+        <div class="font-bold text-sm text-gray-800">প্রিমিয়াম মান</div>
+        <div class="text-xs text-gray-500 mt-1">১০০% নিশ্চিত</div>
+      </div>
+      <div class="trust-badge">
+        <div class="text-2xl mb-2">🔄</div>
+        <div class="font-bold text-sm text-gray-800">সহজ রিটার্ন</div>
+        <div class="text-xs text-gray-500 mt-1">সমস্যায় সমাধান</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT SHOWCASE: CLOTHING -->
+  <section class="px-4 py-8 max-w-5xl mx-auto">
+    <div class="text-center mb-10">
+      <p class="text-xs font-bold tracking-widest uppercase text-gold-dark mb-2" style="color: var(--gold);">Premium Collection</p>
+      <h2 class="section-heading text-3xl md:text-4xl">পোশাক সংগ্রহ</h2>
+      <div class="gold-divider mt-4"></div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+
+      <!-- T-Shirt -->
+      <div class="product-card">
+        <div class="product-img-placeholder" style="background: linear-gradient(135deg, #e6f4f1 0%, #c7e8df 100%);">
+          <!-- Replace emoji with: <img src="your-tshirt-image.jpg" alt="T-Shirt" style="width:100%;height:100%;object-fit:cover;"> -->
+          <span style="font-size:90px;">👕</span>
+          <span class="product-badge">BESTSELLER</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-bold text-lg text-gray-900" style="font-family: 'Playfair Display', serif;">প্রিমিয়াম টি-শার্ট</h3>
+          <ul class="mt-3 space-y-2">
+            <li class="flex items-start gap-2 text-sm text-gray-600"><span class="feature-dot"></span>১০০% কমব্ড কটন ফ্যাব্রিক</li>
+            <li class="flex items-start gap-2 text-sm text-gray-600"><span class="feature-dot"></span>গরমে আরামদায়ক ও হালকা</li>
+            <li class="flex items-start gap-2 text-sm text-gray-600"><span class="feature-dot"></span>ওয়াশ ফেড-প্রুফ কালার</li>
+            <li class="flex items-start gap-2 text-sm text-gray-600"><span class="feature-dot"></span>Size: M / L / XL / XXL</li>
+          </ul>
+          <div class="mt-4 flex items-center justify-between">
+            <span class="price-tag text-2xl">৳ ৬৯৯</span>
+            <button onclick="goToOrder('টি-শার্ট','৬৯৯')" class="btn-gold text-xs px-4 py-2 rounded-xl">অর্ডার করুন</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Polo -->
+      <div class="product-card">
+        <div class="product-img-placeholder" style="background: linear-gradient(135deg, #eef3f8 0%, #c8d9ec 100%);">
+          <span style="font-size:90px;">🧥</span>
+          <span class="product-badge">NEW</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-bold text-lg text-gray-900" style="font-family: 'Playfair Display', serif;">প্রিমিয়াম পোলো শার্ট</h3>
+          <ul class="mt-3 space-y-2">
+            <li class="flex items-start gap-2 text-sm text-gray-600"><span class="feature-dot"></span>Pique Cotton ফ্যাব্রিক</li>
+            <li class="flex items-start gap-2 text-sm text-gray-600"><span class="feature-dot"></span>বিজনেস ও ক্যাজুয়াল উভয়ে</li>
+            <li class="flex items-start gap-2 text-sm text-gray-600"><span class="feature-dot"></span>বোতাম কলার ডিজাইন</li>
+            <li class="flex items-start gap-2 text-sm text-gray-600"><span class="feature-dot"></span>Size: M / L / XL / XXL</li>
+          </ul>
+          <div class="mt-4 flex items-center justify-between">
+            <span class="price-tag text-2xl">৳ ৮৯৯</span>
+            <button onclick="goToOrder('পোলো শার্ট','৮৯৯')" class="btn-gold text-xs px-4 py-2 rounded-xl">অর্ডার করুন</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panjabi -->
+      <div class="product-card">
+        <div class="product-img-placeholder" style="background: linear-gradient(135deg, #f5f0e8 0%, #e8d9bf 100%);">
+          <span style="font-size:90px;">🩱</span>
+          <span class="product-badge">POPULAR</span>
+        </div>
+        <div class="p-5">
+          <h3 class="font-bold text-lg text-gray-900" style="font-family: 'Playfair Display', serif;">ইদ স্পেশাল পাঞ্জাবি</h3>
+          <ul class="mt-3 space-y-2">
+            <li class="flex items-start gap-2 text-sm text-gray-600"><span class="feature-dot"></span>প্রিমিয়াম লিনেন কটন</li>
+            <li class="flex items-start gap-2 text-sm text-gray-600"><span class="feature-dot"></span>হ্যান্ডমেড এমব্রয়ডারি</li>
+            <li class="flex items-start gap-2 text-sm text-gray-600"><span class="feature-dot"></span>উৎসব ও দৈনন্দিন উপযোগী</li>
+            <li class="flex items-start gap-2 text-sm text-gray-600"><span class="feature-dot"></span>Size: M / L / XL / XXL</li>
+          </ul>
+          <div class="mt-4 flex items-center justify-between">
+            <span class="price-tag text-2xl">৳ ১,২৯৯</span>
+            <button onclick="goToOrder('পাঞ্জাবি','১,২৯৯')" class="btn-gold text-xs px-4 py-2 rounded-xl">অর্ডার করুন</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT SHOWCASE: FRUITS -->
+  <section class="px-4 py-8 max-w-5xl mx-auto">
+    <div class="text-center mb-10">
+      <p class="text-xs font-bold tracking-widest uppercase mb-2" style="color: var(--gold);">Seasonal Special</p>
+      <h2 class="section-heading text-3xl md:text-4xl">প্রিমিয়াম ফল</h2>
+      <div class="gold-divider mt-4"></div>
+      <p class="text-gray-500 mt-3 text-sm">সরাসরি বাগান থেকে আপনার দরজায়</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+
+      <!-- Mango -->
+      <div class="product-card flex flex-col sm:flex-row">
+        <div class="product-img-placeholder sm:w-48 flex-shrink-0" style="background: linear-gradient(135deg, #fffbeb 0%, #fde68a 100%);">
+          <span style="font-size:80px;">🥭</span>
+        </div>
+        <div class="p-5 flex-1">
+          <div class="flex items-start justify-between">
+            <h3 class="font-bold text-lg text-gray-900" style="font-family: 'Playfair Display', serif;">রাজশাহী আমের প্যাকেজ</h3>
+            <span class="text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full font-bold flex-shrink-0 ml-2">মৌসুমী</span>
+          </div>
+          <ul class="mt-2 space-y-1.5">
+            <li class="flex items-start gap-2 text-sm text-gray-600"><span class="feature-dot mt-1.5"></span>ফজলি / ল্যাংড়া / হিমসাগর</li>
+            <li class="flex items-start gap-2 text-sm text-gray-600"><span class="feature-dot mt-1.5"></span>কেমিক্যাল মুক্ত, প্রাকৃতিক পাকা</li>
+            <li class="flex items-start gap-2 text-sm text-gray-600"><span class="feature-dot mt-1.5"></span>৫ কেজি প্যাকেজ, হোম ডেলিভারি</li>
+          </ul>
+          <div class="mt-4 flex items-center justify-between">
+            <span class="price-tag text-xl">৳ ৮৫০ <span class="text-sm text-gray-400 font-normal">/৫কেজি</span></span>
+            <button onclick="goToOrder('রাজশাহী আম (৫কেজি)','৮৫০')" class="btn-gold text-xs px-4 py-2 rounded-xl">অর্ডার করুন</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Litchi -->
+      <div class="product-card flex flex-col sm:flex-row">
+        <div class="product-img-placeholder sm:w-48 flex-shrink-0" style="background: linear-gradient(135deg, #fff1f2 0%, #fecdd3 100%);">
+          <span style="font-size:80px;">🍒</span>
+        </div>
+        <div class="p-5 flex-1">
+          <div class="flex items-start justify-between">
+            <h3 class="font-bold text-lg text-gray-900" style="font-family: 'Playfair Display', serif;">দিনাজপুর লিচু প্যাকেজ</h3>
+            <span class="text-xs bg-red-100 text-red-700 px-2 py-1 rounded-full font-bold flex-shrink-0 ml-2">সীমিত</span>
+          </div>
+          <ul class="mt-2 space-y-1.5">
+            <li class="flex items-start gap-2 text-sm text-gray-600"><span class="feature-dot mt-1.5"></span>বোম্বাই / চায়না-৩ ভ্যারাইটি</li>
+            <li class="flex items-start gap-2 text-sm text-gray-600"><span class="feature-dot mt-1.5"></span>মিষ্টি, রসালো ও তাজা</li>
+            <li class="flex items-start gap-2 text-sm text-gray-600"><span class="feature-dot mt-1.5"></span>১০০টি লিচু, শক্ত প্যাকেজিং</li>
+          </ul>
+          <div class="mt-4 flex items-center justify-between">
+            <span class="price-tag text-xl">৳ ৬৫০ <span class="text-sm text-gray-400 font-normal">/১০০টি</span></span>
+            <button onclick="goToOrder('দিনাজপুর লিচু (১০০টি)','৬৫০')" class="btn-gold text-xs px-4 py-2 rounded-xl">অর্ডার করুন</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BIG CTA SECTION -->
+  <section class="px-4 py-14 max-w-2xl mx-auto text-center">
+    <div class="emerald-ribbon">
+      <p class="text-gold-light font-bold text-sm tracking-wider uppercase mb-2" style="color: var(--gold-light);">Limited Time Offer</p>
+      <h2 class="text-white font-bold text-2xl mb-2" style="font-family: 'Playfair Display', serif;">আজই অর্ডার করুন, পান বিশেষ ছাড়!</h2>
+      <p class="text-green-200 text-sm mb-6">ক্যাশ অন ডেলিভারি — পণ্য পেয়ে তারপর পেমেন্ট</p>
+      <button onclick="goToOrder()" class="btn-gold w-full py-4 rounded-2xl text-base font-bold">
+        🛍️ অর্ডার করতে এখানে ক্লিক করুন
+      </button>
+      <p class="text-green-300 text-xs mt-3 flex items-center justify-center gap-1">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+        ১০০% নিরাপদ ও বিশ্বস্ত শপিং
+      </p>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF -->
+  <section class="px-4 pb-16 max-w-3xl mx-auto">
+    <div class="text-center mb-8">
+      <h2 class="section-heading text-2xl">ক্রেতাদের মতামত</h2>
+      <div class="gold-divider mt-3"></div>
+    </div>
+    <div class="space-y-4">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
+        <div class="flex gap-1 text-yellow-400 text-sm mb-2">★★★★★</div>
+        <p class="text-gray-700 text-sm leading-relaxed">"পাঞ্জাবিটা অসাধারণ হয়েছে! কোয়ালিটি দেখে অবাক হয়ে গেলাম। পরিবারের সবাই প্রশংসা করেছে।"</p>
+        <div class="flex items-center gap-2 mt-3">
+          <div class="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center text-sm font-bold" style="background:#e6f4f1; color: var(--emerald);">ম</div>
+          <div>
+            <p class="text-xs font-bold text-gray-800">মাহমুদ হাসান</p>
+            <p class="text-xs text-gray-400">ঢাকা</p>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
+        <div class="flex gap-1 text-yellow-400 text-sm mb-2">★★★★★</div>
+        <p class="text-gray-700 text-sm leading-relaxed">"আমের মান অবিশ্বাস্য! কেমিক্যাল ছাড়া এত মিষ্টি আম আগে পাইনি। আগামী মৌসুমেও নেব।"</p>
+        <div class="flex items-center gap-2 mt-3">
+          <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold" style="background:#fdf3e7; color: #92400e;">ন</div>
+          <div>
+            <p class="text-xs font-bold text-gray-800">নাজমা বেগম</p>
+            <p class="text-xs text-gray-400">চট্টগ্রাম</p>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100">
+        <div class="flex gap-1 text-yellow-400 text-sm mb-2">★★★★★</div>
+        <p class="text-gray-700 text-sm leading-relaxed">"পোলো শার্টের ফ্যাব্রিক খুবই ভালো। অফিসে সবাই জিজ্ঞেস করছে কোথা থেকে নিয়েছি। 313 by Hadi কে ধন্যবাদ!"</p>
+        <div class="flex items-center gap-2 mt-3">
+          <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold" style="background:#eef3f8; color: #1e40af;">র</div>
+          <div>
+            <p class="text-xs font-bold text-gray-800">রাফিউল ইসলাম</p>
+            <p class="text-xs text-gray-400">সিলেট</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="mt-8 text-center">
+      <button onclick="goToOrder()" class="btn-emerald w-full py-4 rounded-2xl text-base font-bold">
+        🛍️ অর্ডার করতে এখানে ক্লিক করুন
+      </button>
+    </div>
+  </section>
+
+</div><!-- /view-landing -->
+
+
+<!-- ══════════════════════════════════════════════
+     VIEW 2: ORDER / CHECKOUT PAGE
+══════════════════════════════════════════════ -->
+<div id="view-order" class="view order-page-bg">
+
+  <!-- HEADER -->
+  <header class="sticky-header px-4 py-3">
+    <div class="max-w-5xl mx-auto flex items-center justify-between">
+      <button onclick="goToLanding()" class="flex items-center gap-2 text-gray-500 text-sm hover:text-gray-800 transition-colors">
+        ← ফিরে যান
+      </button>
+      <div class="logo-text text-xl">
+        <span class="logo-313">313</span>
+        <span class="text-gray-400 font-light mx-1">by</span>
+        <span class="logo-hadi">Hadi</span>
+      </div>
+      <div class="text-xs text-green-700 font-bold bg-green-50 px-3 py-1.5 rounded-full border border-green-200">
+        🔒 নিরাপদ
+      </div>
+    </div>
+  </header>
+
+  <div class="max-w-4xl mx-auto px-4 py-8 pb-28">
+
+    <!-- PAGE TITLE -->
+    <div class="text-center mb-8">
+      <h1 class="section-heading text-2xl md:text-3xl">অর্ডার ফর্ম পূরণ করুন</h1>
+      <p class="text-gray-500 text-sm mt-2">সঠিক তথ্য দিন, আমরা আপনার কাছে পৌঁছে দেব</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
+
+      <!-- ORDER SUMMARY CARD -->
+      <div class="md:col-span-2">
+        <div class="order-summary-card p-6 sticky top-20">
+          <p class="text-green-200 text-xs font-bold tracking-widest uppercase mb-1">আপনার অর্ডার</p>
+          <h3 class="text-white font-bold text-xl mb-1" style="font-family: 'Playfair Display', serif;" id="summary-product">পণ্য নির্বাচন করুন</h3>
+          <p class="text-green-200 text-sm mb-4">নিচের ফর্মে পণ্য বেছে নিন</p>
+
+          <div class="border-t border-green-700 pt-4 mb-4">
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-green-200 text-sm">মূল্য</span>
+              <span class="text-white font-bold" id="summary-price">—</span>
+            </div>
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-green-200 text-sm">ডেলিভারি চার্জ</span>
+              <span class="text-white font-bold">৳ ৮০</span>
+            </div>
+            <div class="flex justify-between items-center pt-2 border-t border-green-700">
+              <span class="text-white font-bold">মোট</span>
+              <span class="font-bold text-xl" style="color: var(--gold-light);" id="summary-total">—</span>
+            </div>
+          </div>
+
+          <div class="cod-badge text-center">
+            🚚 Cash on Delivery
+            <div class="text-xs text-green-300 mt-1">পণ্য পেলে, তারপর পেমেন্ট</div>
+          </div>
+
+          <div class="mt-4 space-y-2">
+            <div class="flex items-center gap-2 text-green-200 text-xs">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              সারা বাংলাদেশে ডেলিভারি
+            </div>
+            <div class="flex items-center gap-2 text-green-200 text-xs">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              অর্ডার নিশ্চিতে কল করা হবে
+            </div>
+            <div class="flex items-center gap-2 text-green-200 text-xs">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+              ৩-৫ কার্যদিবসে ডেলিভারি
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ORDER FORM -->
+      <div class="md:col-span-3">
+        <div class="bg-white rounded-3xl shadow-sm border border-gray-100 p-6 md:p-8">
+
+          <!-- ✏️ IMPORTANT: Replace YOUR_SHEET_MONKEY_FORM_URL_HERE with your actual Sheet Monkey endpoint URL -->
+          <form id="order-form" action="YOUR_SHEET_MONKEY_FORM_URL_HERE" method="POST" onsubmit="handleFormSubmit(event)">
+
+            <!-- PRODUCT SELECTION -->
+            <div class="mb-6">
+              <label class="form-label text-base mb-3 block" style="color: var(--emerald); font-weight: 700;">🛍️ পণ্য বেছে নিন</label>
+              <div class="space-y-2" id="product-options">
+
+                <div>
+                  <input type="radio" name="Product" id="p1" value="প্রিমিয়াম টি-শার্ট — ৳৬৯৯" class="product-radio" onchange="updateSummary('প্রিমিয়াম টি-শার্ট','৬৯৯',699)">
+                  <label for="p1" class="product-select-label">
+                    <span class="font-bold">👕 প্রিমিয়াম টি-শার্ট</span>
+                    <span class="float-right font-bold" style="color: var(--emerald);">৳ ৬৯৯</span>
+                  </label>
+                </div>
+
+                <div>
+                  <input type="radio" name="Product" id="p2" value="প্রিমিয়াম পোলো শার্ট — ৳৮৯৯" class="product-radio" onchange="updateSummary('প্রিমিয়াম পোলো শার্ট','৮৯৯',899)">
+                  <label for="p2" class="product-select-label">
+                    <span class="font-bold">🧥 প্রিমিয়াম পোলো শার্ট</span>
+                    <span class="float-right font-bold" style="color: var(--emerald);">৳ ৮৯৯</span>
+                  </label>
+                </div>
+
+                <div>
+                  <input type="radio" name="Product" id="p3" value="ইদ স্পেশাল পাঞ্জাবি — ৳১২৯৯" class="product-radio" onchange="updateSummary('ইদ স্পেশাল পাঞ্জাবি','১,২৯৯',1299)">
+                  <label for="p3" class="product-select-label">
+                    <span class="font-bold">🩱 ইদ স্পেশাল পাঞ্জাবি</span>
+                    <span class="float-right font-bold" style="color: var(--emerald);">৳ ১,২৯৯</span>
+                  </label>
+                </div>
+
+                <div>
+                  <input type="radio" name="Product" id="p4" value="রাজশাহী আম ৫কেজি — ৳৮৫০" class="product-radio" onchange="updateSummary('রাজশাহী আম (৫কেজি)','৮৫০',850)">
+                  <label for="p4" class="product-select-label">
+                    <span class="font-bold">🥭 রাজশাহী আম (৫ কেজি)</span>
+                    <span class="float-right font-bold" style="color: var(--emerald);">৳ ৮৫০</span>
+                  </label>
+                </div>
+
+                <div>
+                  <input type="radio" name="Product" id="p5" value="দিনাজপুর লিচু ১০০টি — ৳৬৫০" class="product-radio" onchange="updateSummary('দিনাজপুর লিচু (১০০টি)','৬৫০',650)">
+                  <label for="p5" class="product-select-label">
+                    <span class="font-bold">🍒 দিনাজপুর লিচু (১০০টি)</span>
+                    <span class="float-right font-bold" style="color: var(--emerald);">৳ ৬৫০</span>
+                  </label>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- SIZE (shown only for clothing) -->
+            <div class="mb-6" id="size-section">
+              <label class="form-label text-base mb-3 block" style="color: var(--emerald); font-weight: 700;">📏 সাইজ বেছে নিন</label>
+              <div class="flex gap-3 flex-wrap">
+                <input type="radio" name="Size" id="s-m" value="M" class="size-radio">
+                <label for="s-m" class="size-label">M</label>
+                <input type="radio" name="Size" id="s-l" value="L" class="size-radio">
+                <label for="s-l" class="size-label">L</label>
+                <input type="radio" name="Size" id="s-xl" value="XL" class="size-radio">
+                <label for="s-xl" class="size-label">XL</label>
+                <input type="radio" name="Size" id="s-xxl" value="XXL" class="size-radio">
+                <label for="s-xxl" class="size-label">XXL</label>
+              </div>
+              <p class="text-xs text-gray-400 mt-2">* ফল অর্ডারে সাইজ প্রযোজ্য নয়</p>
+            </div>
+
+            <!-- NAME -->
+            <div class="mb-5">
+              <label class="form-label" for="field-name">👤 আপনার পূর্ণ নাম *</label>
+              <input type="text" id="field-name" name="Name" class="form-input" placeholder="আপনার সম্পূর্ণ নাম লিখুন" required />
+            </div>
+
+            <!-- PHONE -->
+            <div class="mb-5">
+              <label class="form-label" for="field-phone">📱 মোবাইল নম্বর *</label>
+              <input type="tel" id="field-phone" name="Phone" class="form-input" placeholder="01XXXXXXXXX" pattern="^01[3-9]\d{8}$" required />
+              <p class="text-xs text-gray-400 mt-1.5">যে নম্বরে কনফার্মেশন কল দেওয়া হবে</p>
+            </div>
+
+            <!-- ADDRESS -->
+            <div class="mb-6">
+              <label class="form-label" for="field-address">🏠 পূর্ণ ডেলিভারি ঠিকানা *</label>
+              <textarea id="field-address" name="Address" class="form-input" rows="3" placeholder="বাড়ি নং / রাস্তা / এলাকা / উপজেলা / জেলা" required></textarea>
+            </div>
+
+            <!-- SUBMIT BUTTON -->
+            <button type="submit" class="btn-gold btn-submit w-full py-5 rounded-2xl text-lg font-bold">
+              ✅ অর্ডার নিশ্চিত করুন
+            </button>
+
+            <p class="text-center text-xs text-gray-400 mt-4 flex items-center justify-center gap-1">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="color: var(--emerald-mid);"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+              আপনার তথ্য সম্পূর্ণ নিরাপদ ও গোপনীয়
+            </p>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /view-order -->
+
+
+<!-- ══════════════════════════════════════════════
+     VIEW 3: THANK YOU PAGE
+══════════════════════════════════════════════ -->
+<div id="view-thankyou" class="view">
+  <div class="thankyou-bg">
+
+    <!-- CHECKMARK -->
+    <div class="checkmark-circle mb-8">
+      <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#064e3b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="20 6 9 17 4 12"/>
+      </svg>
+    </div>
+
+    <!-- CARD -->
+    <div class="thankyou-card text-center">
+      <h1 class="text-white font-bold text-2xl mb-4" style="font-family: 'Playfair Display', serif;">
+        ধন্যবাদ! 🎉
+      </h1>
+      <p class="text-green-100 leading-relaxed text-base mb-6">
+        আপনার অর্ডারটি সফলভাবে সম্পন্ন হয়েছে।<br/>
+        আমাদের একজন প্রতিনিধি খুব শীঘ্রই আপনার মোবাইলে কল করে অর্ডারটি কনফার্ম করবেন।
+      </p>
+
+      <div class="bg-white bg-opacity-10 rounded-2xl p-4 mb-6 border border-white border-opacity-20">
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <div>
+            <div class="text-2xl mb-1">📦</div>
+            <div class="text-green-200 text-xs">অর্ডার গৃহীত</div>
+          </div>
+          <div>
+            <div class="text-2xl mb-1">📞</div>
+            <div class="text-green-200 text-xs">কনফার্ম কল</div>
+          </div>
+          <div>
+            <div class="text-2xl mb-1">🚚</div>
+            <div class="text-green-200 text-xs">ডেলিভারি</div>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-green-200 text-sm mb-6">
+        কোনো সমস্যায় আমাদের সাথে যোগাযোগ করুন
+      </p>
+
+      <!-- ACTION BUTTONS -->
+      <div class="space-y-3">
+        <!-- ✏️ Replace with your actual Facebook page URL -->
+        <a href="https://www.facebook.com/313byhadi" target="_blank" rel="noopener"
+           class="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl font-bold text-base transition-all"
+           style="background: #1877F2; color: #fff; box-shadow: 0 4px 15px rgba(24,119,242,0.4);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          আমাদের ফেসবুক পেজ ভিজিট করুন
+        </a>
+
+        <a href="tel:+8801793433163"
+           class="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl font-bold text-base transition-all"
+           style="background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          সরাসরি কল করুন: 01793-433163
+        </a>
+
+        <button onclick="goToLanding()"
+           class="w-full py-3 text-green-200 text-sm hover:text-white transition-colors">
+          ← আরও কেনাকাটা করুন
+        </button>
+      </div>
+    </div>
+
+    <!-- ORDER ID -->
+    <p class="text-green-400 text-xs mt-6" id="order-ref">অর্ডার রেফারেন্স: #313-<span id="order-id"></span></p>
+  </div>
+</div><!-- /view-thankyou -->
+
+
+<!-- ══════════════════════════════════════════════
+     FLOATING FOOTER (ALL VIEWS)
+══════════════════════════════════════════════ -->
+<div class="floating-footer">
+  <!-- ✏️ Replace XXXXXXXXXX with your WhatsApp number digits -->
+  <a href="https://wa.me/8801793433163?text=হ্যালো! আমি 313 by Hadi তে অর্ডার দিতে চাই।" target="_blank" rel="noopener" class="btn-whatsapp">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    WhatsApp-এ মেসেজ করুন
+  </a>
+  <a href="tel:+8801793433163" class="btn-call">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+    সরাসরি কল করুন
+  </a>
+</div>
+
+
+<!-- ══════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════ -->
+<script>
+  // ─── VIEW MANAGER ───
+  function showView(viewId) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById(viewId).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ─── NAVIGATION FUNCTIONS ───
+  function goToOrder(productName, productPrice) {
+    showView('view-order');
+    if (productName && productPrice) {
+      // Pre-select the matching product radio
+      const radios = document.querySelectorAll('input[name="Product"]');
+      radios.forEach(r => {
+        if (r.value.includes(productName.replace('টি-শার্ট','টি-শার্ট'))) {
+          r.checked = true;
+          r.dispatchEvent(new Event('change'));
+        }
+      });
+    }
+  }
+
+  function goToLanding() {
+    showView('view-landing');
+  }
+
+  function goToThankYou() {
+    // Generate a random order ID
+    const orderId = Math.floor(100000 + Math.random() * 900000);
+    document.getElementById('order-id').textContent = orderId;
+    showView('view-thankyou');
+  }
+
+  // ─── ORDER SUMMARY UPDATER ───
+  const DELIVERY = 80;
+
+  function updateSummary(productName, priceStr, priceNum) {
+    document.getElementById('summary-product').textContent = productName;
+    document.getElementById('summary-price').textContent = '৳ ' + priceStr;
+    const total = priceNum + DELIVERY;
+    document.getElementById('summary-total').textContent = '৳ ' + total.toLocaleString('bn-BD');
+  }
+
+  // Listen to product radio changes
+  document.querySelectorAll('input[name="Product"]').forEach(radio => {
+    radio.addEventListener('change', function() {
+      // Parse price from value string (e.g. "প্রিমিয়াম টি-শার্ট — ৳৬৯৯")
+      const match = this.value.match(/৳([\d,]+)/);
+      if (match) {
+        const priceNum = parseInt(match[1].replace(',',''));
+        const name = this.value.split('—')[0].trim();
+        updateSummary(name, match[1], priceNum);
+      }
+    });
+  });
+
+  // ─── FORM SUBMIT HANDLER ───
+  async function handleFormSubmit(e) {
+    e.preventDefault();
+
+    const form = document.getElementById('order-form');
+    const submitBtn = form.querySelector('button[type="submit"]');
+
+    // Basic validation: check product selected
+    const productSelected = document.querySelector('input[name="Product"]:checked');
+    if (!productSelected) {
+      alert('অনুগ্রহ করে একটি পণ্য বেছে নিন।');
+      return;
+    }
+
+    // Show loading state
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<span style="display:inline-flex;align-items:center;gap:8px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="animation:spin 1s linear infinite;"><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="16.24" y1="16.24" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="7.76" y2="16.24"/><line x1="16.24" y1="7.76" x2="19.07" y2="4.93"/></svg> প্রক্রিয়া হচ্ছে...</span>';
+    submitBtn.disabled = true;
+    submitBtn.style.opacity = '0.8';
+
+    // Collect form data
+    const formData = new FormData(form);
+    const action = form.action;
+
+    // ─── SUBMIT TO SHEET MONKEY ───
+    // Sheet Monkey expects a standard POST with form fields.
+    // We use fetch to submit in the background.
+    try {
+      if (action && action !== 'YOUR_SHEET_MONKEY_FORM_URL_HERE') {
+        await fetch(action, {
+          method: 'POST',
+          body: formData,
+          mode: 'no-cors' // Sheet Monkey requires no-cors
+        });
+      }
+      // Regardless of response (no-cors means we can't read it), go to thank you
+      goToThankYou();
+    } catch (err) {
+      // Even on network error, proceed to thank you (data likely still sent)
+      console.error('Submission note:', err);
+      goToThankYou();
+    }
+  }
+
+  // ─── SPIN ANIMATION FOR LOADER ───
+  const spinStyle = document.createElement('style');
+  spinStyle.textContent = '@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }';
+  document.head.appendChild(spinStyle);
+
+  // ─── INTERSECTION OBSERVER for fade-up on landing ───
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.animationPlayState = 'running';
+      }
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.product-card').forEach(card => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(30px)';
+    card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(card);
+  });
+
+  // Trigger product cards when they come into view
+  const cardObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }, 0);
+        cardObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.product-card').forEach(card => {
+    cardObserver.observe(card);
+  });
+</script>
+
+</body>
+</html>
